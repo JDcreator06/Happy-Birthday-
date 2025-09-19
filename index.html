@@ -1,0 +1,86 @@
+```
+<html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday Card</title>
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(to bottom, #ffecd2, #fcb69f);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      text-align: center;
+      height: 100vh;
+    }
+
+    h1 {
+      margin-top: 60px;
+      font-size: 3em;
+      color: #d6336c;
+    }
+
+    p {
+      font-size: 1.5em;
+      color: #333;
+      margin-bottom: 50px;
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      width: 50px;
+      height: 70px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      animation: float 6s infinite ease-in;
+      opacity: 0.8;
+    }
+    .string {
+      position: absolute;
+      bottom: -150px;
+      width: 2px;
+      height: 80px;
+      background: black;
+      left: 24px;
+    }
+
+    /* Different balloon colors */
+    .b1 { background: #FF6B6B; left: 20%; animation-delay: 0s; }
+    .b2 { background: #FFD93D; left: 40%; animation-delay: 1.5s; }
+    .b3 { background: #6BCB77; left: 60%; animation-delay: 3s; }
+x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          size: Math.random() * 6 + 2,
+          speed: Math.random() * 3 + 1,
+          color: `hsl(${Math.random() * 360}, 100%, 50%)`
+        });
+      }
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let piece of pieces) {
+        piece.y += piece.speed;
+        if (piece.y > canvas.height) piece.y = -10;
+        ctx.fillStyle = piece.color;
+        ctx.fillRect(piece.x, piece.y, piece.size, piece.size);
+      }
+      requestAnimationFrame(updateConfetti);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      pieces = [];
+      createConfetti();
+    });
+
+    // Initialize
+    resizeCanvas();
+    createConfetti();
+    updateConfetti();
+  </script>
+</body>
+</html>
+```
